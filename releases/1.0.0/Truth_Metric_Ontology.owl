@@ -1,1 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="https://w3id.org/truth-metric#" xml:base="https://w3id.org/truth-metric"
+ xmlns:tmo="https://w3id.org/truth-metric#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+ xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:prov="http://www.w3.org/ns/prov#"
+ xmlns:dcterms="http://purl.org/dc/terms/">
+ <owl:Ontology rdf:about="https://w3id.org/truth-metric">
+  <rdfs:label xml:lang="en">Truth Metric Ontology</rdfs:label>
+  <dcterms:description xml:lang="en">Domain-neutral ontology for assertions, propositions, evidence, provenance, temporal relationships, truth assessments, and findings.</dcterms:description>
+  <owl:versionInfo>1.0.0</owl:versionInfo><owl:versionIRI rdf:resource="https://w3id.org/truth-metric/1.0.0"/>
+  <owl:imports rdf:resource="http://www.w3.org/ns/prov-o"/>
+ </owl:Ontology>
 
+ <owl:Class rdf:about="https://w3id.org/truth-metric#Entity"><rdfs:label xml:lang="en">Entity</rdfs:label><rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#SourceEntity"><rdfs:label xml:lang="en">Source Entity</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Entity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#OriginalArtifact"><rdfs:label xml:lang="en">Original Artifact</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#SourceEntity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#DerivativeArtifact"><rdfs:label xml:lang="en">Derivative Artifact</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#SourceEntity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#SemanticEntity"><rdfs:label xml:lang="en">Semantic Entity</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Entity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#Assertion"><rdfs:label xml:lang="en">Assertion</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#SemanticEntity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#Proposition"><rdfs:label xml:lang="en">Proposition</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#SemanticEntity"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#FactClaim"><rdfs:label xml:lang="en">Fact Claim</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Proposition"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#ActionClaim"><rdfs:label xml:lang="en">Action Claim</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Proposition"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#PurposeClaim"><rdfs:label xml:lang="en">Purpose Claim</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Proposition"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#CausalClaim"><rdfs:label xml:lang="en">Causal Claim</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Proposition"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#NormativeClaim"><rdfs:label xml:lang="en">Normative Claim</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Proposition"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/truth-metric#Hypothesis"><rdfs:label xml:lang="en">Hypothesis</rdfs:label><rdfs:subClassOf rdf:resource="https://w3id.org/truth-metric#Proposition"/></owl:Class>
+ <owl:Class rdf:about="https://w3id.org/tr
