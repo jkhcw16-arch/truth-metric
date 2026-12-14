@@ -1,0 +1,447 @@
+@prefix tmo: <https://w3id.org/truth-metric#> .
+@prefix tmsh: <https://w3id.org/truth-metric/shacl/1.0.0#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/truth-metric/shacl/1.0.0> a owl:Ontology ;
+    owl:versionInfo "1.0.0" .
+
+# Targets cover typed records with missing required links and uses of known
+# predicates whose subjects have missing or incompatible types.
+
+tmsh:assertsShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:asserts ;
+    sh:property tmsh:assertsValue .
+tmsh:assertsValue a sh:PropertyShape ;
+    sh:path tmo:asserts ;
+    sh:class tmo:Proposition ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:normalizedFromShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:normalizedFrom ;
+    sh:targetClass tmo:Proposition ;
+    sh:class tmo:Proposition ;
+    sh:property tmsh:normalizedFromValue .
+tmsh:normalizedFromValue a sh:PropertyShape ;
+    sh:path tmo:normalizedFrom ;
+    sh:class tmo:Assertion ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:minCount 1 .
+
+tmsh:supportsShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:supports ;
+    sh:class tmo:EvidenceEntity ;
+    sh:property tmsh:supportsValue .
+tmsh:supportsValue a sh:PropertyShape ;
+    sh:path tmo:supports ;
+    sh:class tmo:Proposition ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:contradictsShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:contradicts ;
+    sh:class tmo:EvidenceEntity ;
+    sh:property tmsh:contradictsValue .
+tmsh:contradictsValue a sh:PropertyShape ;
+    sh:path tmo:contradicts ;
+    sh:class tmo:Proposition ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:contextualizesShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:contextualizes ;
+    sh:class tmo:EvidenceEntity ;
+    sh:property tmsh:contextualizesValue .
+tmsh:contextualizesValue a sh:PropertyShape ;
+    sh:path tmo:contextualizes ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:derivedFromShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:derivedFrom ;
+    sh:class tmo:Entity ;
+    sh:property tmsh:derivedFromValue .
+tmsh:derivedFromValue a sh:PropertyShape ;
+    sh:path tmo:derivedFrom ;
+    sh:class tmo:Entity ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:independentOriginShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:independentOrigin ;
+    sh:class tmo:EvidenceEntity ;
+    sh:property tmsh:independentOriginValue .
+tmsh:independentOriginValue a sh:PropertyShape ;
+    sh:path tmo:independentOrigin ;
+    sh:class tmo:SourceEntity ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:observesShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:observes ;
+    sh:class tmo:ObservationEvent ;
+    sh:property tmsh:observesValue .
+tmsh:observesValue a sh:PropertyShape ;
+    sh:path tmo:observes ;
+    sh:class tmo:Event ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:performedByShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:performedBy ;
+    sh:class tmo:Action ;
+    sh:property tmsh:performedByValue .
+tmsh:performedByValue a sh:PropertyShape ;
+    sh:path tmo:performedBy ;
+    sh:class tmo:Agent ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:precedesShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:precedes ;
+    sh:class tmo:Event ;
+    sh:property tmsh:precedesValue .
+tmsh:precedesValue a sh:PropertyShape ;
+    sh:path tmo:precedes ;
+    sh:class tmo:Event ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:correspondsToShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:correspondsTo ;
+    sh:class tmo:Proposition ;
+    sh:property tmsh:correspondsToValue .
+tmsh:correspondsToValue a sh:PropertyShape ;
+    sh:path tmo:correspondsTo ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:evaluatedByShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:evaluatedBy ;
+    sh:class tmo:Proposition ;
+    sh:property tmsh:evaluatedByValue .
+tmsh:evaluatedByValue a sh:PropertyShape ;
+    sh:path tmo:evaluatedBy ;
+    sh:class tmo:TruthAssessment ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:usesEvidenceBundleShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:usesEvidenceBundle ;
+    sh:targetClass tmo:TruthAssessment ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:usesEvidenceBundleValue .
+tmsh:usesEvidenceBundleValue a sh:PropertyShape ;
+    sh:path tmo:usesEvidenceBundle ;
+    sh:class tmo:EvidenceBundle ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+tmsh:usesRuleSetShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:usesRuleSet ;
+    sh:targetClass tmo:TruthAssessment ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:usesRuleSetValue .
+tmsh:usesRuleSetValue a sh:PropertyShape ;
+    sh:path tmo:usesRuleSet ;
+    sh:class tmo:RuleSet ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:minCount 1 ; sh:maxCount 1 .
+
+tmsh:producesFindingShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:producesFinding ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:producesFindingValue .
+tmsh:producesFindingValue a sh:PropertyShape ;
+    sh:path tmo:producesFinding ;
+    sh:class tmo:Finding ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:alternativeToShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:alternativeTo ;
+    sh:class tmo:Hypothesis ;
+    sh:property tmsh:alternativeToValue .
+tmsh:alternativeToValue a sh:PropertyShape ;
+    sh:path tmo:alternativeTo ;
+    sh:class tmo:Hypothesis ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:hasGateShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:hasGate ;
+    sh:class tmo:RuleSet ;
+    sh:property tmsh:hasGateValue .
+tmsh:hasGateValue a sh:PropertyShape ;
+    sh:path tmo:hasGate ;
+    sh:class tmo:Gate ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:hasTemporalContextShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:hasTemporalContext ;
+    sh:class tmo:Entity ;
+    sh:property tmsh:hasTemporalContextValue .
+tmsh:hasTemporalContextValue a sh:PropertyShape ;
+    sh:path tmo:hasTemporalContext ;
+    sh:class tmo:TemporalContext ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:usesAssessmentShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:usesAssessment ;
+    sh:targetClass tmo:Finding ;
+    sh:class tmo:Finding ;
+    sh:property tmsh:usesAssessmentValue .
+tmsh:usesAssessmentValue a sh:PropertyShape ;
+    sh:path tmo:usesAssessment ;
+    sh:class tmo:TruthAssessment ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:minCount 1 .
+
+tmsh:hasEvidenceMemberShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:hasEvidenceMember ;
+    sh:class tmo:EvidenceBundle ;
+    sh:property tmsh:hasEvidenceMemberValue .
+tmsh:hasEvidenceMemberValue a sh:PropertyShape ;
+    sh:path tmo:hasEvidenceMember ;
+    sh:class tmo:EvidenceEntity ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+tmsh:eventTimeShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:eventTime ;
+    sh:property tmsh:eventTimeValue .
+tmsh:eventTimeValue a sh:PropertyShape ;
+    sh:path tmo:eventTime ;
+    sh:datatype xsd:dateTime .
+
+tmsh:recordedTimeShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:recordedTime ;
+    sh:property tmsh:recordedTimeValue .
+tmsh:recordedTimeValue a sh:PropertyShape ;
+    sh:path tmo:recordedTime ;
+    sh:datatype xsd:dateTime .
+
+tmsh:assertionTimeShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:assertionTime ;
+    sh:class tmo:Assertion ;
+    sh:property tmsh:assertionTimeValue .
+tmsh:assertionTimeValue a sh:PropertyShape ;
+    sh:path tmo:assertionTime ;
+    sh:datatype xsd:dateTime .
+
+tmsh:observationTimeShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:observationTime ;
+    sh:class tmo:ObservationEvent ;
+    sh:property tmsh:observationTimeValue .
+tmsh:observationTimeValue a sh:PropertyShape ;
+    sh:path tmo:observationTime ;
+    sh:datatype xsd:dateTime .
+
+tmsh:acquisitionTimeShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:acquisitionTime ;
+    sh:class tmo:EvidenceEntity ;
+    sh:property tmsh:acquisitionTimeValue .
+tmsh:acquisitionTimeValue a sh:PropertyShape ;
+    sh:path tmo:acquisitionTime ;
+    sh:datatype xsd:dateTime .
+
+tmsh:assessmentTimeShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:assessmentTime ;
+    sh:class tmo:Assessment ;
+    sh:property tmsh:assessmentTimeValue .
+tmsh:assessmentTimeValue a sh:PropertyShape ;
+    sh:path tmo:assessmentTime ;
+    sh:datatype xsd:dateTime .
+
+tmsh:contentHashShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:contentHash ;
+    sh:class tmo:SourceEntity ;
+    sh:property tmsh:contentHashValue .
+tmsh:contentHashValue a sh:PropertyShape ;
+    sh:path tmo:contentHash ;
+    sh:datatype xsd:string .
+
+tmsh:authenticationStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:authenticationState ;
+    sh:class tmo:EvidenceEntity ;
+    sh:property tmsh:authenticationStateValue .
+tmsh:authenticationStateValue a sh:PropertyShape ;
+    sh:path tmo:authenticationState ;
+    sh:datatype xsd:string .
+
+tmsh:semanticMatchShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:semanticMatch ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:semanticMatchValue .
+tmsh:semanticMatchValue a sh:PropertyShape ;
+    sh:path tmo:semanticMatch ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+tmsh:evidenceQualityShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:evidenceQuality ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:evidenceQualityValue .
+tmsh:evidenceQualityValue a sh:PropertyShape ;
+    sh:path tmo:evidenceQuality ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+tmsh:contradictionScoreShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:contradictionScore ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:contradictionScoreValue .
+tmsh:contradictionScoreValue a sh:PropertyShape ;
+    sh:path tmo:contradictionScore ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+tmsh:omissionStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:omissionState ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:omissionStateValue .
+tmsh:omissionStateValue a sh:PropertyShape ;
+    sh:path tmo:omissionState ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ; sh:in ( "PERFORMED" "OMITTED" "OMISSION_UNKNOWN" "OMISSION_NOT_APPLICABLE" ) .
+
+tmsh:truthScoreShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:truthScore ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:truthScoreValue .
+tmsh:truthScoreValue a sh:PropertyShape ;
+    sh:path tmo:truthScore ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive -1.0 ; sh:maxInclusive 1.0 .
+
+tmsh:epistemicStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:epistemicState ;
+    sh:class tmo:TruthAssessment ;
+    sh:property tmsh:epistemicStateValue .
+tmsh:epistemicStateValue a sh:PropertyShape ;
+    sh:path tmo:epistemicState ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ; sh:in ( "ASSERTED" "SUPPORTED" "CORROBORATED" "PARTIALLY_SUPPORTED" "CONTRADICTED" "UNRESOLVED" "AUTHORITATIVELY_DETERMINED" ) .
+
+tmsh:ruleVersionShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:ruleVersion ;
+    sh:class tmo:RuleSet ;
+    sh:property tmsh:ruleVersionValue .
+tmsh:ruleVersionValue a sh:PropertyShape ;
+    sh:path tmo:ruleVersion ;
+    sh:datatype xsd:string .
+
+tmsh:limitationShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:limitation ;
+    sh:class tmo:Assessment ;
+    sh:property tmsh:limitationValue .
+tmsh:limitationValue a sh:PropertyShape ;
+    sh:path tmo:limitation ;
+    sh:datatype xsd:string .
+
+tmsh:gateStateShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:gateState ;
+    sh:class tmo:Gate ;
+    sh:property tmsh:gateStateValue .
+tmsh:gateStateValue a sh:PropertyShape ;
+    sh:path tmo:gateState ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ; sh:in ( "PASS" "FAIL" "UNKNOWN" "NOT_APPLICABLE" ) .
+
+tmsh:mandatoryShape a sh:NodeShape ;
+    sh:targetSubjectsOf tmo:mandatory ;
+    sh:class tmo:Gate ;
+    sh:property tmsh:mandatoryValue .
+tmsh:mandatoryValue a sh:PropertyShape ;
+    sh:path tmo:mandatory ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 .
+
+tmsh:AssertionDisjointShape a sh:NodeShape ;
+    sh:targetClass tmo:Assertion ;
+    sh:not [ sh:class tmo:Proposition ] ;
+    sh:message "Assertion and Proposition are disjoint." .
+
+tmsh:TruthAssessmentDisjointShape a sh:NodeShape ;
+    sh:targetClass tmo:TruthAssessment ;
+    sh:not [ sh:class tmo:NormativeAssessment ] ;
+    sh:message "TruthAssessment and NormativeAssessment are disjoint." .
+
+tmsh:OriginalArtifactDisjointShape a sh:NodeShape ;
+    sh:targetClass tmo:OriginalArtifact ;
+    sh:not [ sh:class tmo:DerivativeArtifact ] ;
+    sh:message "OriginalArtifact and DerivativeArtifact are disjoint." .
+
+# Policy constraints for the published validation-rule annotations.
+tmsh:EvidenceBasisShape a sh:NodeShape ;
+    sh:targetClass tmo:TruthAssessment ;
+    sh:sparql [
+        sh:message "A positive score or supportive state requires a bundle item that supports an assessed proposition. Assertions alone are insufficient." ;
+        sh:select """
+            PREFIX tmo: <https://w3id.org/truth-metric#>
+            SELECT $this WHERE {
+                {
+                    $this tmo:truthScore ?score .
+                    FILTER (?score > 0)
+                } UNION {
+                    $this tmo:epistemicState ?state .
+                    FILTER (?state IN ("SUPPORTED", "PARTIALLY_SUPPORTED", "CORROBORATED"))
+                }
+                FILTER NOT EXISTS { ?p tmo:evaluatedBy $this }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Each proposition linked to a positive or supportive assessment requires a supporting evidence member in that assessment's bundle." ;
+        sh:select """
+            PREFIX tmo: <https://w3id.org/truth-metric#>
+            SELECT DISTINCT $this ?value WHERE {
+                {
+                    $this tmo:truthScore ?score .
+                    FILTER (?score > 0)
+                } UNION {
+                    $this tmo:epistemicState ?state .
+                    FILTER (?state IN ("SUPPORTED", "PARTIALLY_SUPPORTED", "CORROBORATED"))
+                }
+                ?value tmo:evaluatedBy $this .
+                FILTER NOT EXISTS {
+                    $this tmo:usesEvidenceBundle/tmo:hasEvidenceMember ?item .
+                    ?item tmo:supports ?value .
+                }
+            }
+        """
+    ] .
+
+tmsh:CorroborationShape a sh:NodeShape ;
+    sh:targetClass tmo:TruthAssessment ;
+    sh:sparql [
+        sh:message "Corroboration requires two supporting bundle members with distinct declared origins and no shared origin or derivation ancestor in the supplied graph." ;
+        sh:select """
+            PREFIX tmo: <https://w3id.org/truth-metric#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this tmo:epistemicState "CORROBORATED" .
+                ?value tmo:evaluatedBy $this .
+                FILTER NOT EXISTS {
+                    $this tmo:usesEvidenceBundle/tmo:hasEvidenceMember ?first, ?second .
+                    ?first tmo:supports ?value ; tmo:independentOrigin ?origin1 .
+                    ?second tmo:supports ?value ; tmo:independentOrigin ?origin2 .
+                    FILTER (!sameTerm(?first, ?second) && !sameTerm(?origin1, ?origin2))
+                    FILTER NOT EXISTS {
+                        ?first (tmo:derivedFrom|tmo:independentOrigin)* ?shared .
+                        ?second (tmo:derivedFrom|tmo:independentOrigin)* ?shared .
+                    }
+                }
+            }
+        """
+    ] .
+
+tmsh:FindingTraceShape a sh:NodeShape ;
+    sh:targetClass tmo:Finding ;
+    sh:sparql [
+        sh:message "A finding must reference each assessment that explicitly produces it." ;
+        sh:select """
+            PREFIX tmo: <https://w3id.org/truth-metric#>
+            SELECT $this ?value WHERE {
+                ?value tmo:producesFinding $this .
+                FILTER NOT EXISTS { $this tmo:usesAssessment ?value }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "A finding must preserve the declared limitations from each assessment it uses." ;
+        sh:select """
+            PREFIX tmo: <https://w3id.org/truth-metric#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this tmo:usesAssessment/tmo:limitation ?value .
+                FILTER NOT EXISTS { $this tmo:limitation ?value }
+            }
+        """
+    ] .
