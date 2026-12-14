@@ -1,0 +1,22 @@
+@prefix : <https://example.invalid/tmo/> .
+@prefix tmo: <https://w3id.org/truth-metric#> .
+
+:statement a tmo:Assertion ; tmo:asserts :claim .
+:claim a tmo:FactClaim ; tmo:normalizedFrom :statement ; tmo:evaluatedBy :assessment .
+:artifact1 a tmo:OriginalArtifact .
+:artifact2 a tmo:OriginalArtifact .
+:evidence1 a tmo:EvidenceEntity ;
+    tmo:derivedFrom :artifact1 ; tmo:independentOrigin :artifact1 ; tmo:supports :claim .
+:evidence2 a tmo:EvidenceEntity ;
+    tmo:derivedFrom :artifact2 ; tmo:independentOrigin :artifact2 ; tmo:supports :claim .
+:bundle a tmo:EvidenceBundle ; tmo:hasEvidenceMember :evidence1, :evidence2 .
+:rules a tmo:RuleSet ; tmo:ruleVersion "2026.1" ; tmo:hasGate :gate .
+:gate a tmo:Gate ; tmo:mandatory true ; tmo:gateState "PASS" .
+:assessment a tmo:TruthAssessment ;
+    tmo:usesEvidenceBundle :bundle ; tmo:usesRuleSet :rules ;
+    tmo:truthScore 1.0 ; tmo:semanticMatch 0.0 ;
+    tmo:evidenceQuality 1.0 ; tmo:contradictionScore 0.0 ;
+    tmo:epistemicState "CORROBORATED" ; tmo:omissionState "OMISSION_UNKNOWN" ;
+    tmo:limitation "The observation has limited scope." ; tmo:producesFinding :finding .
+:finding a tmo:Finding ; tmo:usesAssessment :assessment ;
+    tmo:limitation "The observation has limited scope." .
