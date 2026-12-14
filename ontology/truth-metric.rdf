@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<rdf:RDF
+    xmlns="https://w3id.org/truth-metric#"
+    xml:base="https://w3id.org/truth-metric"
+    xmlns:tmo="https://w3id.org/truth-metric#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:prov="http://www.w3.org/ns/prov#">
+
+    <owl:Ontology rdf:about="https://w3id.org/truth-metric">
+        <rdfs:label>Truth Metric Ontology</rdfs:label>
+
+        <dcterms:description>
+            Domain-neutral ontology for assertions,
+            evidence, provenance, temporal relationships,
+            truth assessments, and findings.
+        </dcterms:description>
+
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+
+        <owl:versionIRI
+            rdf:resource="https://w3id.org/truth-metric/1.0.0"/>
+
+        <owl:imports
+            rdf:resource="http://www.w3.org/ns/prov-o"/>
+    </owl:Ontology>
+
+</rdf:RDF>
