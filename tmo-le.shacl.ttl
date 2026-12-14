@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix le: <https://w3id.org/truth-metric/le#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+le:AtomicFactShape a sh:NodeShape ; sh:targetClass le:AtomicFactRecord ; sh:property [ sh:path le:sourceRecord ; sh:minCount 1 ; sh:maxCount 1 ] .
+le:QualifiedFactShape a sh:NodeShape ; sh:targetClass le:QualifiedFactRecord ; sh:property [ sh:path le:qualifiedFrom ; sh:minCount 1 ; sh:maxCount 1 ] .
+le:ActorAttributionShape a sh:NodeShape ; sh:targetClass le:ActorAttribution ;
+  sh:property [ sh:path le:attributesActor ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path le:attributesAction ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path le:usesEvidence ; sh:minCount 1 ] .
+le:RoleShape a sh:NodeShape ; sh:targetClass le:RoleAssignment ; sh:property [ sh:path le:supportedByAttribution ; sh:minCount 1 ; sh:maxCount 1 ] .
+le:ActionConsequenceShape a sh:NodeShape ; sh:targetClass le:ActionConsequence ; sh:property [ sh:path le:antecedentAction ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path le:usesEvidence ; sh:minCount 1 ] .
+le:ConditionVectorShape a sh:NodeShape ; sh:targetClass le:ConditionVector ;
+  sh:property [ sh:path le:narrativeDominance ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path le:targetDelegitimization ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path le:punitiveEscalation ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path le:oversightAvoidance ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path le:coordinationStrength ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path le:intimidationPressure ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path le:rightsInterference ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:sparql [ sh:message "Nonzero coordination strength requires explicit coordination evidence." ; sh:select "SELECT $this WHERE { $this le:coordinationStrength ?v . FILTER(?v > 0) FILTER NOT EXISTS { $this le:coordinationEvidence ?e } }" ] ;
+  sh:sparql [ sh:message "Nonzero rights interference requires an identified right or entitlement basis." ; sh:select "SELECT $this WHERE { $this le:rightsInterference ?v . FILTER(?v > 0) FILTER NOT EXISTS { $this le:identifiedRightBasis ?b } }" ] .

@@ -1,0 +1,55 @@
+@prefix tmo: <https://w3id.org/truth-metric#> .
+@prefix le: <https://w3id.org/truth-metric/le#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+le:Ontology a owl:Ontology ; owl:versionInfo "0.1.0" ; rdfs:label "TMO Law Enforcement Profile"@en ; rdfs:comment "Evidence/provenance application profile. Analytical outputs do not independently establish legal conclusions or governmental authority."@en .
+
+le:SourceRecord a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Source record"@en ; skos:definition "A provenance-addressable source artifact."@en .
+le:AtomicFactRecord a owl:Class ; rdfs:label "Atomic fact record"@en ; skos:definition "A minimally interpreted source-grounded observation record."@en .
+le:QualifiedFactRecord a owl:Class ; rdfs:label "Qualified fact record"@en ; skos:definition "A fact record carrying an explicit evidence-conditioned qualification state."@en .
+le:EvidenceItem a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Evidence item"@en ; skos:definition "A provenance-addressable evidence object."@en .
+le:Actor a owl:Class ; rdfs:subClassOf prov:Agent ; rdfs:label "Actor"@en ; skos:definition "An entity referenced in an event or attributed action."@en .
+le:Action a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Action"@en ; skos:definition "An action represented independently from its consequences and legal characterization."@en .
+le:ActorAttribution a owl:Class ; rdfs:label "Actor attribution"@en ; skos:definition "An evidence-conditioned relation attributing an action to an actor."@en .
+le:RoleAssignment a owl:Class ; rdfs:label "Role assignment"@en ; skos:definition "An event-scoped functional role assignment supported by attribution evidence."@en .
+le:ActorProjection a owl:Class ; rdfs:label "Actor projection"@en ; skos:definition "An event-scoped projection of evidence-supported functional participation."@en .
+le:ActionConsequence a owl:Class ; rdfs:label "Action consequence"@en ; skos:definition "A qualified relation between an antecedent action and a subsequent state or event."@en .
+le:ConditionVector a owl:Class ; rdfs:label "Condition vector"@en ; skos:definition "A seven-axis evidence-conditioned representation of behavioral mechanics."@en .
+le:Assessment a owl:Class ; rdfs:label "Assessment"@en ; skos:definition "An evidence-conditioned assessment distinct from a legal or normative determination."@en .
+le:LegalDetermination a owl:Class ; rdfs:label "Legal determination"@en ; skos:definition "A legal or normative determination represented separately from analytical assessment."@en .
+le:Assessment owl:disjointWith le:LegalDetermination .
+
+le:Initiator a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Initiator role"@en ; skos:definition "A role for introducing the material claim or sequence evaluated in an event chain."@en .
+le:Amplifier a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Amplifier role"@en ; skos:definition "A role for repeating or reinforcing an existing material claim."@en .
+le:AuthorityActor a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Authority actor role"@en ; skos:definition "A role involving independently evidenced institutional or governmental authority."@en .
+le:Escalator a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Escalator role"@en ; skos:definition "A role associated with an evidenced increase in represented adverse consequences."@en .
+le:Suppressor a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Suppressor role"@en ; skos:definition "A role for evidenced obstruction of relevant evidence or oversight access."@en .
+le:Coordinator a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Coordinator role"@en ; skos:definition "A role requiring evidence of organizing, directing, or synchronizing conduct; similarity alone is insufficient."@en .
+le:RetaliatoryActor a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Retaliatory actor role"@en ; skos:definition "A candidate functional role requiring evidence beyond temporal sequence to support retaliatory causation or intent."@en .
+le:Isolator a owl:Class ; rdfs:subClassOf le:RoleAssignment ; rdfs:label "Isolator role"@en ; skos:definition "A role for evidenced restriction of access, participation, or communication channels."@en .
+
+le:sourceRecord a owl:ObjectProperty ; rdfs:domain le:AtomicFactRecord ; rdfs:range le:SourceRecord ; rdfs:label "source record"@en ; skos:definition "Links a captured fact to its preserved source."@en .
+le:qualifiedFrom a owl:ObjectProperty ; rdfs:domain le:QualifiedFactRecord ; rdfs:range le:AtomicFactRecord ; rdfs:label "qualified from"@en ; skos:definition "Links a qualified fact to the captured fact it qualifies."@en .
+le:usesEvidence a owl:ObjectProperty ; rdfs:range le:EvidenceItem ; rdfs:label "uses evidence"@en ; skos:definition "Links an analytical record to evidence used in that record."@en .
+le:attributesActor a owl:ObjectProperty ; rdfs:domain le:ActorAttribution ; rdfs:range le:Actor ; rdfs:label "attributes actor"@en ; skos:definition "Identifies the actor proposed by an attribution."@en .
+le:attributesAction a owl:ObjectProperty ; rdfs:domain le:ActorAttribution ; rdfs:range le:Action ; rdfs:label "attributes action"@en ; skos:definition "Identifies the action proposed by an attribution."@en .
+le:supportedByAttribution a owl:ObjectProperty ; rdfs:domain le:RoleAssignment ; rdfs:range le:ActorAttribution ; rdfs:label "supported by attribution"@en ; skos:definition "Requires a role assignment to trace to an actor attribution."@en .
+le:antecedentAction a owl:ObjectProperty ; rdfs:domain le:ActionConsequence ; rdfs:range le:Action ; rdfs:label "antecedent action"@en ; skos:definition "Identifies the antecedent action without by itself establishing causation."@en .
+le:alternativeExplanation a owl:ObjectProperty ; rdfs:domain le:ActionConsequence ; rdfs:label "alternative explanation"@en ; skos:definition "Links an action-consequence record to a represented alternative explanation."@en .
+le:ruleset a owl:ObjectProperty ; rdfs:label "ruleset"@en ; skos:definition "Links a record to the ruleset under which it was evaluated."@en .
+le:identifiedRightBasis a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:string ; rdfs:label "identified right basis"@en ; skos:definition "Identifies the legal or policy basis required for a nonzero rights-interference claim."@en .
+le:coordinationEvidence a owl:ObjectProperty ; rdfs:domain le:ConditionVector ; rdfs:range le:EvidenceItem ; rdfs:label "coordination evidence"@en ; skos:definition "Identifies evidence specifically supporting coordination, beyond similarity or common-source reliance."@en .
+
+le:narrativeDominance a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "narrative dominance"@en ; skos:definition "Normalized narrative-dominance condition magnitude."@en .
+le:targetDelegitimization a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "target delegitimization"@en ; skos:definition "Normalized authority-enabled target-delegitimization magnitude."@en .
+le:punitiveEscalation a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "punitive escalation"@en ; skos:definition "Normalized punitive-escalation magnitude; sequence alone does not establish causation."@en .
+le:oversightAvoidance a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "oversight avoidance"@en ; skos:definition "Normalized oversight-avoidance magnitude."@en .
+le:coordinationStrength a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "coordination strength"@en ; skos:definition "Normalized coordination magnitude requiring specific coordination evidence."@en .
+le:intimidationPressure a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "intimidation pressure"@en ; skos:definition "Normalized evidence-supported deterrent-pressure magnitude."@en .
+le:rightsInterference a owl:DatatypeProperty ; rdfs:domain le:ConditionVector ; rdfs:range xsd:decimal ; rdfs:label "rights interference"@en ; skos:definition "Normalized behavioral condition requiring an identified rights or entitlement basis; not itself a legal finding."@en .
