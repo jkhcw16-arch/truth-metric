@@ -10,7 +10,7 @@ Domain-neutral OWL 2 ontology for assertions, propositions, evidence, provenance
 
 ## Published site
 
-`https://jkhcw16-arch.github.io/truth-metric-ontology/`
+`https://jkhcw16-arch.github.io/truth-metric/`
 
 ## Persistent identifiers
 
